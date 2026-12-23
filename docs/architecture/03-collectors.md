@@ -12,7 +12,7 @@ flowchart LR
     end
     subgraph events["Events and productions (HTML)"]
         CB["creativebc<br/>Salesforce in-production page<br/>(follows creativebc.com iframe)"]
-        V["vcc_events<br/>.event-item cards"]
+        V["vcc_events<br/>.vcc-event-card cards<br/>(PR #20)"]
         E["eventbrite<br/>Vancouver professional events"]
     end
     subgraph news["Tenders, news, announcements"]
@@ -38,7 +38,7 @@ flowchart LR
 | `richmond_permits` | richmond.ca weekly building reports | PDF, `pdftotext -bbox-layout`, cells classified by content and column position | value over `MIN_PERMIT_VALUE_CAD` (500k) and a commercial sub-type whitelist | folder number + address + issue date | 22/17/21 records parsed, 1 kept ($2M warehouse, 2471 Viking Way) |
 | `delta_permits` | `DELTA_PERMITS_URL` (delta.ca/media/4784) | PDF, `pdftotext -layout` | value over 500k, type prefix industrial / commercial / assembly / institutional | permit number + address + date | 32 parsed, 2 kept, both seen; **URL is a frozen Mar 2–6 report** (`pkk`) |
 | `creativebc` | creativebc.my.salesforce-sites.com/inproduction | HTML (`x/net/html`), `h5` category, `h3.production` title, labelled `<b>` fields | Feature, TV Series, TV Movie, TV Pilot | title + type | 25 parsed, 17 kept |
-| `vcc_events` | vancouverconventioncentre.com/events | HTML (goquery), `.event-item` anchors | drop consumer shows, concerts and events that ended before today | title + date text | 9 kept |
+| `vcc_events` | vancouverconventioncentre.com/events | Backend PR #20: `.vcc-event-card` cards from the page's `/wp-json/vcc/v1/events` endpoint, or the page itself if that fails. The deployed image still looks for `.event-item`, which the site dropped in November 2026, and finds 0 events | drop consumer shows, concerts and events that ended before today | title + date text | 9 kept |
 | `bcbid` | civicinfo.bc.ca RSS, categories 5, 13, 33, 34, 42, 62, 69 | RSS (`encoding/xml`) | none (pre-scorer decides) | guid + title + link | 11 tenders |
 | `google_news` | Google News RSS search (`NEWS_RSS_URL`) | RSS (gofeed) | construction keywords, minus sports and elections | guid or link | 15 items |
 | `announcements` | bcib.ca/projects, TransLink projects, news.yvr.ca | HTML (goquery) | BCIB project cards and map markers; TransLink `h4`; YVR `h3` | source + title | 35 items, all seen |

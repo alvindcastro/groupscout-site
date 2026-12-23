@@ -1,3 +1,15 @@
+## 2026-12-23 - Lead outage fixed, failures reported, VCC collector repaired (groupscout-site-n47, chd, 5a1)
+
+### Leads stopped because the Claude key was dead, and nothing said so
+
+- **What:**
+  - Production has a new Claude key. A manual run delivered 14 leads, the first since 2026-10-06.
+  - The cadence message, email and `/run` result now say how many items failed AI scoring and why, and which sources could not be read.
+  - The VCC collector reads the site's November 2026 redesign, and a page with no event cards counts as source drift.
+- **Where:** backend PR #20 (`task/lead-failure-visibility`), not merged or deployed yet: `cmd/server/run_summary.go`, `internal/enrichment/report.go`, `internal/collector/events/vcc.go`. The key is in `deploy/secrets/prod.sops.env` on `task/iac-phase9-monitoring`.
+- **Why:** From 2026-10-16 every AI call failed, first on credit and from 2026-10-28 with a 401. 95 items were lost across 24 runs while Slack reported clean runs.
+- **Follow-ups:** `groupscout-site-kiv` (replay the 79 lost items), `oxn` (BC Bid rate limits), `0ls` (old news articles), `6w7` (pre-scorer skips conferences), `7q5` (blank permit address), `9z1` (14-day alert).
+
 ## 2026-10-15 - IaC Phase 5: the WSL production host (groupscout-site-6ah.6)
 
 ### Production gets a real host: a WSL 2 distro configured by Ansible, running rootless Podman

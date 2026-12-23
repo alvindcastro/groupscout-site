@@ -52,7 +52,8 @@ flowchart TD
 - The pre-scorer (`internal/enrichment/scorer.go`) is a cheap gate in front of the AI provider. It scores title, location and description: +2 for Richmond/YVR and nearby places, +1/+2 for value over $1M/$10M, +1 per crew or event keyword, -5 for residential titles or stories outside B.C.
 - Skipped items keep their hash, so a later scorer change does not revisit them (`groupscout-site-95y`).
 - Delivery sends every eligible lead regardless of the AI priority score (`groupscout-site-ea0`).
-- `new_leads` in the result counts skipped leads too. Enrichment failures are not reported in the result (`groupscout-site-chd`).
+- `new_leads` in the result counts skipped leads too.
+- With backend PR #20 (not deployed yet), `/run` also returns `enrichment_attempts`, `enrichment_failures`, `enrichment_error` and `failed_collectors`, and the message says what failed. Until then, a run where every item fails still reports "ran cleanly" (`groupscout-site-chd`).
 
 ## 2.2 Cadence run, step by step
 

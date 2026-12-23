@@ -63,4 +63,6 @@ flowchart LR
     enr -.->|"not counted"| collectorMetric["collector_runs_total{result=error}<br/>counts collection errors only"]
 ```
 
-None of the alerts fire when every AI enrichment fails, so the 2026-10-07 to 10-16 credit outage went unnoticed. Backend PR #19 closes the metric and alert part: the provider chain fails over to the next provider, and the two `llm-rules.yml` alerts fire on account errors and on total failure. Still open in `groupscout-site-chd`: report enrichment failures in the run result and message, and count only real (non-skipped) leads for the 14-day rule.
+None of the alerts fire when every AI enrichment fails, so the 2026-10-07 to 10-16 credit outage went unnoticed. Backend PR #19 closes the metric and alert part: the provider chain fails over to the next provider, and the two `llm-rules.yml` alerts fire on account errors and on total failure. Backend PR #20 reports enrichment failures and unreadable sources in the run result, the Slack message and the email (`groupscout-site-chd`). Still open in `groupscout-site-9z1`: count only real (non-skipped) leads for the 14-day rule, and alert on enrichment failures.
+
+The same blind spot hid a second outage: from 2026-10-28 to 2026-12-23 every call returned 401 because the Claude key had stopped working. A new key fixed it.

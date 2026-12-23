@@ -6,7 +6,9 @@
   - Production has a new Claude key. A manual run delivered 14 leads, the first since 2026-10-06.
   - The cadence message, email and `/run` result now say how many items failed AI scoring and why, and which sources could not be read.
   - The VCC collector reads the site's November 2026 redesign, and a page with no event cards counts as source drift.
-- **Where:** backend PR #20 (`task/lead-failure-visibility`), not merged or deployed yet: `cmd/server/run_summary.go`, `internal/enrichment/report.go`, `internal/collector/events/vcc.go`. The key is in `deploy/secrets/prod.sops.env` on `task/iac-phase9-monitoring`.
+  - The image installs Alpine security updates during the build (backend PR #21), which fixes zlib CVE-2026-4738 and the failing CI scan.
+  - Deployed 2026-12-23 as image `060a64b`. Rollback image: `groupscout:9c69038`.
+- **Where:** backend PR #20 (`task/lead-failure-visibility`): `cmd/server/run_summary.go`, `internal/enrichment/report.go`, `internal/collector/events/vcc.go`. The key is in `deploy/secrets/prod.sops.env` on `task/iac-phase9-monitoring`.
 - **Why:** From 2026-10-16 every AI call failed, first on credit and from 2026-10-28 with a 401. 95 items were lost across 24 runs while Slack reported clean runs.
 - **Follow-ups:** `groupscout-site-kiv` (replay the 79 lost items), `oxn` (BC Bid rate limits), `0ls` (old news articles), `6w7` (pre-scorer skips conferences), `7q5` (blank permit address), `9z1` (14-day alert).
 

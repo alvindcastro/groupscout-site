@@ -1,6 +1,6 @@
 # 2. End-to-End Lead Flow
 
-_As of 2026-10-16, backend image `9c69038`._
+_As of 2026-12-23, backend image `060a64b`._
 
 ## 2.1 Pipeline stages
 
@@ -53,7 +53,7 @@ flowchart TD
 - Skipped items keep their hash, so a later scorer change does not revisit them (`groupscout-site-95y`).
 - Delivery sends every eligible lead regardless of the AI priority score (`groupscout-site-ea0`).
 - `new_leads` in the result counts skipped leads too.
-- With backend PR #20 (not deployed yet), `/run` also returns `enrichment_attempts`, `enrichment_failures`, `enrichment_error` and `failed_collectors`, and the message says what failed. Until then, a run where every item fails still reports "ran cleanly" (`groupscout-site-chd`).
+- `/run` also returns `enrichment_attempts`, `enrichment_failures`, `enrichment_error` and `failed_collectors`, and the message says what failed (backend PR #20).
 
 ## 2.2 Cadence run, step by step
 

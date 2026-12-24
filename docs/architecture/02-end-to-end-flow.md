@@ -49,7 +49,7 @@ flowchart TD
 **Notes**
 
 - With PR #19, AI enrichment tries the providers in `LLM_PROVIDERS` in order (default `claude,openai,gemini`). A provider with no credit or a bad key is parked for 6 hours and the next one scores the item. See [AI_PROVIDERS.md](../../backend/docs/guides/AI_PROVIDERS.md).
-- The pre-scorer (`internal/enrichment/scorer.go`) is a cheap gate in front of the AI provider. It scores title, location and description: +2 for Richmond/YVR and nearby places, +1/+2 for value over $1M/$10M, +1 per crew or event keyword, -5 for residential titles or stories outside B.C.
+- The pre-scorer (`internal/enrichment/scorer.go`) is a cheap gate in front of the AI provider. It scores title, location and description: +2 for Richmond/YVR and nearby places, +1/+2 for value over $1M/$10M, +1 per crew or event keyword, -5 for residential titles or stories outside B.C. Convention centre events always pass, because their collector does the filtering (PR #22).
 - Skipped items keep their hash, so a later scorer change does not revisit them (`groupscout-site-95y`).
 - Delivery sends every eligible lead regardless of the AI priority score (`groupscout-site-ea0`).
 - `new_leads` in the result counts skipped leads too.

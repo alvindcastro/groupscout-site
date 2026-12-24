@@ -1,3 +1,20 @@
+## 2026-12-23 - Four lead sources fixed (groupscout-site-7q5, 6w7, oxn, 0ls)
+
+### Most leads came from two of the eight sources because four others were losing them
+
+- **Status:** backend PR #22 (`task/lead-source-fixes`) is open. It is not merged or deployed.
+- **What:**
+  - Richmond permits keep their address. The parser dropped addresses that sat far left of their header or contained a header label.
+  - Convention centre events go straight to AI scoring. The collector drops public shows, markets and galas itself.
+  - BC Bid reads two feeds, pauses 90 seconds, then reads two more, rotating through all seven each week. Unread feeds appear in the run summary.
+  - Google News drops articles older than 30 days, keeps one per story, and uses three new default searches.
+- **Where:** `internal/collector/permits/richmond_layout.go`, `internal/collector/events/vcc.go`, `internal/collector/news/` (`bcbid.go`, `stories.go`), `internal/enrichment/scorer.go`, `collector.PartialError`, `config/config.go`.
+- **Why:** 14 of 21 addresses were missing from the Dec 13-19 Richmond report, conferences such as PMWest were skipped for good, five of seven BC Bid feeds were refused, and 45 of 72 news articles were over a year old.
+- **Gotchas found:**
+  - CivicInfo's 429 is a Cloudflare challenge, not a plain rate limit. The third request within about a minute gets it even with 20-second gaps.
+  - Runs take about 90 seconds longer. n8n calls `/run` with retry on and no explicit timeout, so keep total run time well under its default timeout.
+- **Follow-ups:** `groupscout-site-uob` (BC Bid tenders far from Richmond), `odr` (news and announcement fetch failures are hidden).
+
 ## 2026-12-23 - Lead outage fixed, failures reported, VCC collector repaired (groupscout-site-n47, chd, 5a1)
 
 ### Leads stopped because the Claude key was dead, and nothing said so

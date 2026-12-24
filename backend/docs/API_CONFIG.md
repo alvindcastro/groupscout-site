@@ -67,8 +67,8 @@ The following URLs are polled by collectors to gather raw data.
 | **Delta Permits** | `DELTA_PERMITS_URL` | `https://delta.ca/building-permits` | Configurable |
 | **CreativeBC** | `CREATIVEBC_URL` | `https://www.creativebc.com/...` | Configurable |
 | **VCC Events** | `VCC_URL` | `https://www.vancouverconventioncentre.com/...` | Configurable |
-| **BC Bid RSS** | `BCBID_RSS_URL` | `https://www.civicinfo.bc.ca/rss/...` | Configurable |
-| **News RSS** | `NEWS_RSS_URL` | `https://news.google.com/rss/...` | Configurable |
+| **BC Bid RSS** | `BCBID_RSS_URL` | `https://www.civicinfo.bc.ca/rss/...` (7 feeds, comma-separated) | Configurable |
+| **News RSS** | `NEWS_RSS_URL` | `https://news.google.com/rss/...` (3 searches, comma-separated; write a comma inside a search as `%2C`) | Configurable |
 | **Eventbrite** | `EVENTBRITE_URL` | `https://www.eventbrite.ca/...` | Configurable |
 | **ECCC Weather** | `ECCC_ALERTS_URL` | `https://api.weather.gc.ca/collections/alerts/items` | Configurable |
 | **YVR Flight Status**| `YVR_FLIGHT_STATUS_URL` | `https://www.yvr.ca/en/passengers/flights` | Configurable |
